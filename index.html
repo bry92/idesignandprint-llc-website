@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>iDESIGN & PRINT LLC - Making It Mayjah</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Impact&family=Pacifico&display=swap');
+        body { margin: 0; padding: 0; font-family: 'Impact', sans-serif; background: linear-gradient(45deg, #001f3f, #0074D9, #FF4136); color: white; overflow-x: hidden; }
+        @keyframes bounceIn { 0% { transform: scale(0.3) rotate(-15deg); opacity: 0; } 60% { transform: scale(1.1) rotate(5deg); } 100% { transform: scale(1) rotate(0); } }
+        @keyframes wave { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(8deg); } }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.15); } }
+        @keyframes colorShift { 0% { color: #FFDC00; } 50% { color: #FF851B; } 100% { color: #FF4136; } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-30px); } }
+        .hero { height: 100vh; background: url('https://idesignandprintllc.com/wp-content/uploads/2025/05/grad-bundle-2026.jpg') center/cover no-repeat; display: flex; align-items: center; justify-content: center; text-align: center; position: relative; }
+        .hero::before { content: ''; position: absolute; inset: 0; background: rgba(0,0,0,0.4); }
+        .hero h1 { font-size: 5rem; animation: bounceIn 1.5s, colorShift 4s infinite; text-shadow: 0 0 30px #FF4136; }
+        .hero p { font-size: 2rem; animation: float 3s infinite ease-in-out; }
+        nav { position: fixed; top: 0; width: 100%; background: rgba(0,31,63,0.9); padding: 1rem; z-index: 100; display: flex; justify-content: center; gap: 2rem; }
+        nav a { color: white; text-decoration: none; font-size: 1.5rem; padding: 10px 20px; transition: all 0.4s; border-radius: 50px; }
+        nav a:hover { background: #FFDC00; color: #001f3f; transform: scale(1.3) rotate(5deg); animation: pulse 0.6s; }
+        section { padding: 80px 20px; text-align: center; }
+        .about { background: rgba(255,255,255,0.1); animation: wave 8s infinite; }
+        .services-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto; }
+        .service-card { background: rgba(255,140,0,0.8); padding: 30px; border-radius: 20px; transition: all 0.5s; animation: bounceIn 1s; }
+        .service-card:hover { transform: scale(1.2) rotate(3deg); background: #FF4136; box-shadow: 0 0 60px #FFDC00; }
+        button { background: #FFDC00; color: #001f3f; padding: 20px 40px; font-size: 1.8rem; border: none; border-radius: 50px; cursor: pointer; animation: pulse 2s infinite; box-shadow: 0 10px 30px rgba(255,220,0,0.6); }
+        button:hover { animation: pulse 0.8s infinite; transform: scale(1.1); }
+        .footer { background: #001f3f; padding: 40px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <a href="#">HOME</a>
+        <a href="#about">ABOUT</a>
+        <a href="#services">SERVICES</a>
+        <a href="#">GALLERY</a>
+        <a href="#">CONTACT</a>
+    </nav>
+    <section class="hero">
+        <div>
+            <h1>iDESIGN & PRINT LLC</h1>
+            <p style="font-family: 'Pacifico', cursive; font-size: 2.5rem;">Making It MAYJAH in Las Vegas 🌺</p>
+            <button onclick="alert('Hit up the real shop brah! (808) 783-4160')">GET YOUR CUSTOM PRINT ON</button>
+        </div>
+    </section>
+    <section id="about" class="about">
+        <h2 style="font-size: 3rem; animation: colorShift 3s infinite;">WHO WE ARE</h2>
+        <p style="max-width: 800px; margin: 0 auto; font-size: 1.4rem;">
+            At iDESIGN & Print LLC, we strive to provide high-quality graphic design services that meet the needs and exceed the expectations of our clients. 
+            We take a collaborative approach to each project, working closely with our clients to understand their vision and bring it to life. 
+            With years of experience in the industry, we have the skills and expertise to deliver custom solutions that are tailored to each client's unique needs.
+        </p>
+        <p><strong>Est. 2016 • 2971 Sammy Davis Jr Dr, Unit 110, Las Vegas, NV • (808) 783-4160</strong></p>
+    </section>
+    <section id="services">
+        <h2 style="font-size: 3rem; animation: colorShift 3s infinite;">WHAT WE PRINT & DESIGN</h2>
+        <div class="services-grid">
+            <div class="service-card"><h3>Custom Graphic Design</h3><p>Business cards, logos, banners — we make em look mayjah</p></div>
+            <div class="service-card"><h3>Promotional Products</h3><p>Show off your brand with custom merch</p></div>
+            <div class="service-card"><h3>Signage & Storefront</h3><p>Big signs dat turn heads</p></div>
+            <div class="service-card"><h3>Grad Bundles</h3><p>Class of 2026 style — we already did em!</p></div>
+        </div>
+    </section>
+    <section class="footer">
+        <p>Come visit us in Las Vegas — 2971 Sammy Davis Jr Dr, Unit 110</p>
+        <button onclick="window.open('https://www.google.com/maps/search/?api=1&query=2971+Sammy+Davis+Jr+Dr+Unit+110+Las+Vegas+NV')">GET DIRECTIONS</button>
+        <p style="margin-top:30px; opacity:0.8;">© iDESIGN & Print LLC • Local Hawaiian energy in the desert 🌴🔥</p>
+    </section>
+    <script>
+        document.addEventListener('scroll', () => {
+            document.querySelectorAll('.service-card').forEach((card, i) => {
+                if (card.getBoundingClientRect().top < window.innerHeight - 100) {
+                    card.style.animationDelay = `${i * 0.2}s`;
+                    card.style.opacity = '1';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
